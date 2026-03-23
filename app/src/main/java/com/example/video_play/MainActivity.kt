@@ -1,5 +1,12 @@
 package com.example.video_play
 
+// ========================================
+// 🎾 VIDEO PLAY - ÁRBITRO PRINCIPAL 🎾
+// ========================================
+// La cancha de juego del streaming de video
+// Controla el flujo del partido con NavHost
+// ========================================
+
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -18,6 +25,10 @@ import com.example.video_play.ui.VideoPlayerScreen
 import com.example.video_play.ui.theme.Video_playTheme
 
 class MainActivity : ComponentActivity() {
+    // 🏆 Árbitro Principal de la Cancha
+    // Coordina el flujo del partido (Navigation)
+    // y establece el tema visual del juego
+    
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -29,13 +40,17 @@ class MainActivity : ComponentActivity() {
                         navController = navController,
                         startDestination = "browser",
                     ) {
+                        // 📂 RONDA 1: Navegación de Directorios (El Rematador)
                         composable("browser") {
                             VideoBrowserScreen(
                                 onPlayVideo = { url ->
+                                    // 🎯 ¡GOL! Rematar hacia la pantalla del reproductor
                                     navController.navigate("player?url=${Uri.encode(url)}")
                                 },
                             )
                         }
+                        
+                        // 📹 RONDA 2: Reproducción de Video (La Volea)
                         composable(
                             route = "player?url={url}",
                             arguments = listOf(

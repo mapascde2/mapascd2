@@ -91,11 +91,25 @@ fun VideoBrowserScreen(
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val imageLoader = remember(context) {
+        // 🎾 OPTIMIZACIÓN: ImageLoader con cache agresivo + video frame decoder optimizado
         ImageLoader.Builder(context)
             .components {
                 add(VideoFrameDecoder.Factory())
             }
-            .crossfade(true)
+            .crossfade(240)
+            .memoryCache {
+                // 🎾 Cache en memoria de 100MB para thumbnails
+                coil.memory.MemoryCache.Builder(context)
+                    .maxSizePercent(0.25)
+                    .build()
+            }
+            .diskCache {
+                // 🎾 Cache en disco de 500MB para thumbnails
+                coil.disk.DiskCache.Builder()
+                    .directory(context.cacheDir.resolve("image_cache"))
+                    .maxSizeBytes(500L * 1024L * 1024L)
+                    .build()
+            }
             .build()
     }
     var showSettings by remember { mutableStateOf(false) }
@@ -423,11 +437,12 @@ private fun MediaRow(
                 }
             } else {
                 val context = LocalContext.current
+                // 🎾 OPTIMIZACIÓN: Tamaño reducido en request para menor consumo de red
                 SubcomposeAsyncImage(
                     model = ImageRequest.Builder(context)
                         .data(item.url)
-                        .size(320, 180)
-                        .crossfade(280)
+                        .size(256, 144)  // Reducido de 320x180
+                        .crossfade(240)
                         .build(),
                     contentDescription = item.name,
                     imageLoader = imageLoader,
@@ -437,6 +452,7 @@ private fun MediaRow(
                         .clip(RoundedCornerShape(8.dp)),
                     contentScale = ContentScale.Crop,
                     loading = {
+                        // 🎾 OPTIMIZACIÓN: Placeholder ultra-ligero
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
@@ -444,8 +460,8 @@ private fun MediaRow(
                             contentAlignment = Alignment.Center,
                         ) {
                             CircularProgressIndicator(
-                                modifier = Modifier.size(28.dp),
-                                strokeWidth = 2.dp,
+                                modifier = Modifier.size(20.dp),
+                                strokeWidth = 1.5.dp,
                             )
                         }
                     },

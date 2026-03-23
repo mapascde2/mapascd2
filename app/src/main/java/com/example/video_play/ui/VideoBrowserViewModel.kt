@@ -32,6 +32,9 @@ class VideoBrowserViewModel(application: Application) : AndroidViewModel(applica
         ?.trimEnd('/')
         ?: DEFAULT_MEDIA_SERVER_URL
 
+    // 🎾 OPTIMIZACIÓN: Cache de listados para evitar re-fetchear
+    private val directoryCache = mutableMapOf<String, List<BrowserItem>>()
+
     private val _state = MutableStateFlow(
         BrowserUiState(
             baseUrl = initialBase,
@@ -47,6 +50,8 @@ class VideoBrowserViewModel(application: Application) : AndroidViewModel(applica
     fun setBaseUrl(url: String) {
         val normalized = url.trim().trimEnd('/')
         prefs.edit().putString(KEY_BASE_URL, normalized).apply()
+        // 🎾 OPTIMIZACIÓN: Limpiar cache al cambiar servidor
+        directoryCache.clear()
         _state.update {
             it.copy(
                 baseUrl = normalized,
@@ -83,10 +88,20 @@ class VideoBrowserViewModel(application: Application) : AndroidViewModel(applica
 
     fun refresh() {
         viewModelScope.launch {
+            val currentUrl = _state.value.currentUrl
+            
+            // 🎾 OPTIMIZACIÓN: Usar cache si existe
+            val cached = directoryCache[currentUrl]
+            if (cached != null) {
+                _state.update { it.copy(items = cached, isLoading = false, error = null) }
+                return@launch
+            }
+            
             _state.update { it.copy(isLoading = true, error = null) }
-            val result = VideoRepository.fetchListing(_state.value.currentUrl)
+            val result = VideoRepository.fetchListing(currentUrl)
             result.fold(
                 onSuccess = { list ->
+                    directoryCache[currentUrl] = list
                     _state.update { it.copy(items = list, isLoading = false, error = null) }
                 },
                 onFailure = { e ->
@@ -105,4 +120,3 @@ class VideoBrowserViewModel(application: Application) : AndroidViewModel(applica
         val b = base.trim().trimEnd('/')
         return "$b/"
     }
-}

@@ -50,6 +50,7 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.coil.compose)
     implementation(libs.coil.video)
+    implementation(libs.coil.disk)
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.ui)
     implementation(platform(libs.androidx.compose.bom))

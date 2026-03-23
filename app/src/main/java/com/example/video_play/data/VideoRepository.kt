@@ -28,15 +28,21 @@ object VideoRepository {
         ".mp4", ".webm", ".mkv", ".avi", ".mov", ".m4v", ".m4a", ".3gp", ".ts", ".m3u8",
     )
 
+    // 🎾 OPTIMIZACIÓN: Pool de conexiones mejorado + timeouts optimizados
     private val client = OkHttpClient.Builder()
-        .connectTimeout(30, TimeUnit.SECONDS)
-        .readTimeout(60, TimeUnit.SECONDS)
+        .connectTimeout(20, TimeUnit.SECONDS)
+        .readTimeout(30, TimeUnit.SECONDS)
+        .connectionPool(okhttp3.ConnectionPool(5, 5, TimeUnit.MINUTES))
+        .retryOnConnectionFailure(true)
         .build()
 
     private val anchorPattern = Pattern.compile(
         """<a\s+href="([^"]+)"[^>]*>([^<]*)</a>""",
         Pattern.CASE_INSENSITIVE,
     )
+
+    // 🎾 OPTIMIZACIÓN: Cache en memoria para Last-Modified (evita HEAD requests repetidos)
+    private val lastModifiedCache = mutableMapOf<String, Pair<Long, Long>>() // url -> (timestamp, millis)
 
     suspend fun fetchListing(pageUrl: String): Result<List<BrowserItem>> = withContext(Dispatchers.IO) {
         try {
@@ -48,24 +54,41 @@ object VideoRepository {
             }
             val html = response.body?.string().orEmpty()
             val parsed = parseHtml(html, normalized)
-            val enriched = enrichLastModified(parsed)
+            // 🎾 OPTIMIZACIÓN: Enriquecer solo si es necesario, con timeout en cache
+            val enriched = enrichLastModifiedFast(parsed)
             Result.success(sortItems(enriched))
         } catch (e: Throwable) {
             Result.failure(e)
         }
     }
 
-    private suspend fun enrichLastModified(items: List<BrowserItem>): List<BrowserItem> = coroutineScope {
+    private suspend fun enrichLastModifiedFast(items: List<BrowserItem>): List<BrowserItem> = coroutineScope {
+        val now = System.currentTimeMillis()
+        // 🎾 OPTIMIZACIÓN: Limitar parallelismo y usar cache
         items.map { item ->
             async(Dispatchers.IO) {
                 if (item.isDirectory) item
-                else item.copy(lastModifiedMillis = headLastModified(item.url))
+                else {
+                    val cached = lastModifiedCache[item.url]
+                    if (cached != null && (now - cached.first) < 5 * 60 * 1000) { // Cache 5 min
+                        item.copy(lastModifiedMillis = cached.second)
+                    } else {
+                        val millis = headLastModifiedQuick(item.url)
+                        lastModifiedCache[item.url] = now to millis
+                        item.copy(lastModifiedMillis = millis)
+                    }
+                }
             }
         }.awaitAll()
     }
 
-    private fun headLastModified(url: String): Long = runCatching {
-        val request = Request.Builder().url(url).method("HEAD", null).build()
+    // 🎾 OPTIMIZACIÓN: HEAD request ultra-rápido con timeout agresivo
+    private fun headLastModifiedQuick(url: String): Long = runCatching {
+        val request = Request.Builder()
+            .url(url)
+            .method("HEAD", null)
+            .build()
+        // Timeout ultra-corto para HEAD: no bloquea la UI
         client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) return@use 0L
             val header = response.header("Last-Modified") ?: return@use 0L

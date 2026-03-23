@@ -47,9 +47,17 @@ fun VideoPlayerScreen(
             ?: "video"
     }
     val player = remember(videoUrl) {
+        // 🎾 OPTIMIZACIÓN: ExoPlayer con pre-buffering y buffer optimizado
         ExoPlayer.Builder(context).build().apply {
             setMediaItem(MediaItem.fromUri(videoUrl))
             repeatMode = Player.REPEAT_MODE_OFF
+            // 🎾 Pre-buffer agresivo para mejor experiencia
+            setBufferDurationMillis(
+                /* minBufferMs = */ 500,      // Mínimo antes de empezar
+                /* maxBufferMs = */ 30000,    // Máximo a pre-buffered
+                /* bufferForPlaybackMs = */ 2500,
+                /* bufferForPlaybackAfterRebufferMs = */ 5000
+            )
             prepare()
             playWhenReady = true
         }
