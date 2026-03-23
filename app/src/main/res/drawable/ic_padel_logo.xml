@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Contorno de pala (cara circular) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M16,6C10.48,6 6,10.48 6,16s4.48,10 10,10s10,-4.48 10,-10S21.52,6 16,6z"
+        android:strokeWidth="1.5"
+        android:strokeColor="#3B82F6" />
+    <!-- Detalle interior -->
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M13,14m-1.2,0a1.2,1.2,0,1,1,2.4,0a1.2,1.2,0,1,1,-2.4,0" />
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M16,14m-1.2,0a1.2,1.2,0,1,1,2.4,0a1.2,1.2,0,1,1,-2.4,0" />
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M19,14m-1.2,0a1.2,1.2,0,1,1,2.4,0a1.2,1.2,0,1,1,-2.4,0" />
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M14.5,17.5m-1.2,0a1.2,1.2,0,1,1,2.4,0a1.2,1.2,0,1,1,-2.4,0" />
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M17.5,17.5m-1.2,0a1.2,1.2,0,1,1,2.4,0a1.2,1.2,0,1,1,-2.4,0" />
+    <!-- Mango -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M14.5,25L17.5,25L17,30L15,30Z" />
+    <!-- Pelota -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M24,19A3,3,0,1,1,24,25A3,3,0,1,1,24,19Z" />
+</vector>

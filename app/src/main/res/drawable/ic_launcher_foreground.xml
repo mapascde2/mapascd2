@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Pala: cara circular -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,24C36.3,24 22,38.3 22,56s14.3,32 32,32s32,-14.3 32,-32S71.7,24 54,24z"
+        android:strokeWidth="5"
+        android:strokeColor="#FFFFFF" />
+    <!-- Agujeros -->
+    <path
+        android:fillColor="#B3E5FC"
+        android:pathData="M42,44m-4,0a4,4,0,1,1,8,0a4,4,0,1,1,-8,0" />
+    <path
+        android:fillColor="#B3E5FC"
+        android:pathData="M54,44m-4,0a4,4,0,1,1,8,0a4,4,0,1,1,-8,0" />
+    <path
+        android:fillColor="#B3E5FC"
+        android:pathData="M66,44m-4,0a4,4,0,1,1,8,0a4,4,0,1,1,-8,0" />
+    <path
+        android:fillColor="#B3E5FC"
+        android:pathData="M48,56m-4,0a4,4,0,1,1,8,0a4,4,0,1,1,-8,0" />
+    <path
+        android:fillColor="#B3E5FC"
+        android:pathData="M60,56m-4,0a4,4,0,1,1,8,0a4,4,0,1,1,-8,0" />
+    <!-- Mango -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,86L60,86L58,102L50,102Z" />
+    <!-- Pelota -->
+    <path
+        android:fillColor="#FFEB3B"
+        android:pathData="M78,62A10,10,0,1,1,78,82A10,10,0,1,1,78,62Z" />
+</vector>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="160dp"
+    android:viewportWidth="400"
+    android:viewportHeight="160">
+    <!-- Fondo pista -->
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M0,0h400v160h-400z" />
+    <!-- Zona de juego sugerida -->
+    <path
+        android:fillColor="#1E88E5"
+        android:fillAlpha="0.25"
+        android:pathData="M32,28h336v104h-336z" />
+    <!-- Líneas de pista -->
+    <path
+        android:pathData="M32,80h336"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.45" />
+    <path
+        android:pathData="M200,28v104"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.45" />
+    <path
+        android:pathData="M32,28h336"
+        android:strokeWidth="2.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.55" />
+    <path
+        android:pathData="M32,132h336"
+        android:strokeWidth="2.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.55" />
+    <path
+        android:pathData="M32,28v104"
+        android:strokeWidth="2.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.55" />
+    <path
+        android:pathData="M368,28v104"
+        android:strokeWidth="2.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.55" />
+    <!-- Pala decorativa -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M280,36C262,36 248,50 248,68C248,86 262,100 280,100C298,100 312,86 312,68C312,50 298,36 280,36Z"
+        android:strokeWidth="3"
+        android:strokeColor="#E3F2FD"
+        android:strokeAlpha="0.95" />
+    <path
+        android:fillColor="#E3F2FD"
+        android:pathData="M272,52m-2.5,0a2.5,2.5,0,1,1,5,0a2.5,2.5,0,1,1,-5,0" />
+    <path
+        android:fillColor="#E3F2FD"
+        android:pathData="M280,52m-2.5,0a2.5,2.5,0,1,1,5,0a2.5,2.5,0,1,1,-5,0" />
+    <path
+        android:fillColor="#E3F2FD"
+        android:pathData="M288,52m-2.5,0a2.5,2.5,0,1,1,5,0a2.5,2.5,0,1,1,-5,0" />
+    <path
+        android:fillColor="#E3F2FD"
+        android:pathData="M276,62m-2.5,0a2.5,2.5,0,1,1,5,0a2.5,2.5,0,1,1,-5,0" />
+    <path
+        android:fillColor="#E3F2FD"
+        android:pathData="M284,62m-2.5,0a2.5,2.5,0,1,1,5,0a2.5,2.5,0,1,1,-5,0" />
+    <path
+        android:fillColor="#E3F2FD"
+        android:pathData="M278,100L282,100L281,118L279,118Z" />
+    <!-- Pelota -->
+    <path
+        android:fillColor="#FFEB3B"
+        android:pathData="M92,98A12,12,0,1,1,92,122A12,12,0,1,1,92,98Z" />
+    <path
+        android:fillColor="#F9A825"
+        android:pathData="M86,104a12,12,0,0,1,14,-4"
+        android:strokeWidth="1.5"
+        android:strokeColor="#F57F17" />
+</vector>
